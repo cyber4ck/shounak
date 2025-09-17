@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chaitanya - Hacker Portfolio</title>
+  <style>
+    /* --- Base --- */
+    :root{
+      --bg: #2b2b2b;     
+      --panel: #323232;
+      --text: #ececec;
+      --muted: #bfc7c2;
+      --accent: #28c76f;  
+      --white: #ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container{
+      max-width: 920px;
+      margin: 18px auto;
+      padding: 18px;
+    }
+
+    header{
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .intro{
+      margin: 18px 0;
+      background: transparent;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      padding: 0 8px;
+    }
+
+    h2{
+      color: var(--accent);
+      text-align: center;
+      margin: 20px 0 12px;
+    }
+
+    /* --- Skills & Tools --- */
+    .skills, .tools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+      margin: 10px 10px 24px;
+    }
+    .skill, .tool{
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--white);
+      font-weight:600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+    }
+    .skill:hover, .tool:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+    .skill.active, .tool.active{
+      border: 2px solid var(--accent);
+    }
+
+    /* --- Certificate row (image + paragraph) --- */
+    .cert-row{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      background: var(--panel);
+      padding:14px;
+      border-radius:10px;
+      margin: 12px 0 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .cert-thumb{
+      flex: 0 0 260px;
+      border-radius:8px;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cert-thumb img{
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .cert-thumb:hover{
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .cert-desc{
+      flex:1;
+      color: var(--muted);
+      line-height:1.5;
+      font-size:15px;
+      padding:6px 4px;
+      transition: background .18s ease, box-shadow .18s ease;
+    }
+    .cert-desc:hover{
+      background: rgba(255,255,255,0.01);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .cert-desc b{ color: var(--white); }
+
+    /* --- Gallery --- */
+    .gallery{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:10px;
+    }
+    .gallery img{
+      height: 320px;
+      width: 320px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      transition: transform .15s ease, box-shadow .15s ease;
+      cursor: pointer;
+    }
+    .gallery img:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* --- Footer / LinkedIn --- */
+    .footer{
+      margin-top:22px;
+      padding: 12px;
+      text-align:center;
+    }
+    .linkedin{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      background: transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color: var(--accent);
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      transition: background .14s ease, transform .12s ease;
+    }
+    .linkedin img{ width:22px; height:22px; }
+    .linkedin:hover{
+      background: rgba(40,199,111,0.06);
+      transform: translateY(-4px);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width:800px){
+      .cert-row{ flex-direction: column; align-items:stretch; }
+      .cert-thumb{ width:100%; flex: 0 0 auto; }
+      .gallery img{ width: 45%; }
+    }
+    @media (max-width:420px){
+      .gallery img{ width: 100%; }
+      .cert-desc{ font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Chaitanya — Ethical Hacker</header>
+
+    <p class="intro" id="introText">
+      I practice ethical hacking, solve CTF challenges and study web & network security. I focus on finding vulnerabilities responsibly, learning from each challenge, and improving my coding and defensive skills.
+    </p>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">Penetration Testing</div>
+      <div class="skill">Web Security (XSS, SQLi)</div>
+      <div class="skill">Network Analysis</div>
+      <div class="skill">CTF (Pwn / Reversing)</div>
+      <div class="skill">Secure C / C++ coding</div>
+      <div class="skill">Bug Bounty (Responsible)</div>
+    </div>
+
+    <h2>Tools I Use</h2>
+    <div class="tools">
+      <div class="tool">Kali Linux</div>
+      <div class="tool">Nmap</div>
+      <div class="tool">Wireshark</div>
+      <div class="tool">Burp Suite</div>
+      <div class="tool">Metasploit</div>
+      <div class="tool">John the Ripper</div>
+      <div class="tool">Hydra</div>
+      <div class="tool">SQLmap</div>
+      <div class="tool">OWASP ZAP</div>
+      <div class="tool">Aircrack-ng</div>
+      <div class="tool">Nikto</div>
+      <div class="tool">Netcat</div>
+    </div>
+
+    <h2>Certificate</h2>
+    <div class="cert-row" aria-label="Certificate and description">
+      <div class="cert-thumb" title="My Certificate">
+        <img src="cer.jpg" alt="Certificate">
+      </div>
+      <div class="cert-desc">
+        <p><b>How I learned this:</b> I completed an online ethical hacking course that combined short lectures with practical labs.</p>
+      </div>
+    </div>
+
+    <h2>Hacks & Screenshots</h2>
+    <div class="gallery" aria-label="Hack screenshots">
+      <img src="hack1.jpg" alt="Hack 1">
+      <img src="hack2.jpg" alt="Hack 2">
+      <img src="hack3.jpg" alt="Hack 3">
+    </div>
+
+    <div class="footer">
+      <a class="linkedin" href="https://www.linkedin.com/in/chaitanya-kulkarni-08a76a338" target="_blank" rel="noopener">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"> Connect on LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <script>
+    console.log("Welcome to Chaitanya's Hacker Portfolio!");
+
+    // Highlight clicked skill/tool
+    const items = document.querySelectorAll('.skill, .tool');
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Alert on gallery image click
+    const galleryImages = document.querySelectorAll('.gallery img');
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        alert("You clicked on " + img.alt);
+      });
+    });
+
+    // Change intro text color on hover
+    const intro = document.getElementById('introText');
+    intro.addEventListener('mouseenter', () => intro.style.color = '#28c76f');
+    intro.addEventListener('mouseleave', () => intro.style.color = 'var(--muted)');
+  </script>
+</body>
+</html>

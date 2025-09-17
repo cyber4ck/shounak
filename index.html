@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chaitanya | Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f0f2e;           /* Deep vibrant blue */
+      --text:#00ffcc;         /* Neon cyan */
+      --highlight:#ff00ff;    /* Neon magenta */
+      --muted:#f0f0f0;        /* Light grey for secondary text */
+      --card:#1a1a3dcc;       /* Semi-transparent card */
+      --coder:#00ffff;        /* Neon cyan for coder */
+      --hacker:#39ff14;       /* Neon green for hacker */
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+
+    body{
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #0f0f2e, #1a0f3d);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:600px;
+      width:100%;
+      text-align:center;
+    }
+
+    /* ===== Photo ===== */
+    .photo-wrap{
+      width:180px; height:180px;
+      margin:0 auto 20px;
+      border-radius:50%;
+      overflow:hidden;
+      border:3px solid var(--highlight);
+      transform:scale(0.9);
+      opacity:0;
+      transition:all 0.8s ease;
+    }
+    .photo-wrap.show{
+      transform:scale(1);
+      opacity:1;
+    }
+    .photo-wrap img{
+      width:100%; height:100%;
+      object-fit:cover;
+    }
+
+    /* ===== Info ===== */
+    .name{ font-size:32px; font-weight:900; color:var(--highlight); text-shadow: 0 0 8px var(--highlight);}
+    .subtitle{ color:var(--coder); margin-bottom:8px; font-weight:600; }
+    .greeting{ font-size:20px; margin-bottom:20px; color:var(--hacker); font-weight:700; }
+
+    .facts{
+      text-align:left;
+      background:var(--card);
+      border-radius:16px;
+      padding:16px;
+      margin-bottom:25px;
+      border:1px solid var(--highlight);
+    }
+    .fact{ margin:10px 0; }
+    .fact b{ color:var(--text); }
+
+    /* ===== Tiles ===== */
+    .tiles{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .tile{
+      padding:20px;
+      border-radius:16px;
+      cursor:pointer;
+      background:linear-gradient(145deg, #1f1f50, #2b1f5f);
+      border:2px solid var(--highlight);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tile h3{ margin:0 0 6px; font-size:22px; color:var(--highlight); text-shadow:0 0 6px var(--highlight);}
+    .tile p{ margin:0; color:var(--muted); font-size:14px; }
+
+    .tile.coder:hover{ 
+      box-shadow:0 0 15px var(--coder), 0 0 30px var(--highlight); 
+      transform:scale(1.07);
+    }
+    .tile.hacker:hover{ 
+      box-shadow:0 0 15px var(--hacker), 0 0 30px var(--highlight); 
+      transform:scale(1.07);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Photo -->
+    <div class="photo-wrap" id="photo">
+      <img src="me.jpg" alt="Chaitanya">
+    </div>
+
+    <!-- Info -->
+    <div class="name">Chaitanya</div>
+    <div class="subtitle">Coder • Security Enthusiast</div>
+    <div class="greeting" id="greeting">👾 Hack the Planet!</div>
+
+    <div class="facts">
+      <div class="fact"><b>College:</b> Government Polytechnic Pune</div>
+      <div class="fact"><b>Branch / Year:</b> CSE • 2nd Year</div>
+      <div class="fact"><b>Marks:</b> 10th: 97%</div>
+    </div>
+
+    <!-- Tiles -->
+    <div class="tiles">
+      <div class="tile coder" id="coderTile">
+        <h3>Coder</h3>
+        <p>Builds apps, clean UI, web development</p>
+      </div>
+      <div class="tile hacker" id="hackerTile">
+        <h3>Hacker</h3>
+        <p>Ethical security & problem solving</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Animate photo on load
+    window.addEventListener("load", () => {
+      document.getElementById("photo").classList.add("show");
+    });
+
+    // Click Events
+    document.getElementById("coderTile").addEventListener("click", () => {
+      alert("Opening Coder Page...");
+      window.location.href = "coder.html";
+    });
+    document.getElementById("hackerTile").addEventListener("click", () => {
+      alert("Opening Hacker Page...");
+      window.location.href = "hacker.html";
+    });
+  </script>
+</body>
+</html>
